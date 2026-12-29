@@ -65,6 +65,18 @@
   let activeBirthday = null;
   let mode = localStorage.getItem(MODE_KEY) === 'years' ? 'years' : 'days';
   let timerId = null;
+  let alignTimeoutId = null;
+
+  function stopTicker() {
+    if (alignTimeoutId) {
+      clearTimeout(alignTimeoutId);
+      alignTimeoutId = null;
+    }
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
 
   function applyModeUI() {
     const isYears = mode === 'years';
@@ -86,6 +98,9 @@
     });
     if (!res.valid) return;
 
+    if (res.isFuture && res.countdown) {
+      futureBanner.textContent = `This birth date is in the future (${Engine.formatNumber(res.countdown.days)}d ${Engine.pad2(res.countdown.hours)}:${Engine.pad2(res.countdown.minutes)}:${Engine.pad2(res.countdown.seconds)} remaining).`;
+    }
     futureBanner.classList.toggle('hidden', !res.isFuture);
     const birthLabel = res.formattedBirthTime
       ? `${res.formattedBirthDate} • ${res.formattedBirthTime}`
@@ -119,10 +134,11 @@
   }
 
   function startTicker() {
-    if (timerId) clearInterval(timerId);
+    stopTicker();
     renderTick();
     const msToNextSecond = 1000 - (Date.now() % 1000);
-    setTimeout(() => {
+    alignTimeoutId = setTimeout(() => {
+      alignTimeoutId = null;
       renderTick();
       timerId = setInterval(renderTick, 1000);
     }, msToNextSecond);
@@ -230,7 +246,7 @@
     document.getElementById('mobileMenuBtn').classList.remove('hidden');
 
     document.getElementById('logoutBtn').addEventListener('click', async () => {
-      if (timerId) clearInterval(timerId);
+      stopTicker();
       try { await API.auth.logout(); } catch {}
       window.location.href = 'login.html';
     });

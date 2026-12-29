@@ -1,0 +1,309 @@
+/* ============================================================
+   Raviya AgeClock — Setup & Profile Styles (setup.css)
+   Used by setup.html & profile.html
+   ============================================================ */
+
+.setup-main {
+  flex: 1;
+  padding: 36px 0 64px;
+}
+
+.page-intro {
+  margin-bottom: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-intro h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-top: 8px;
+}
+
+.page-intro p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.setup-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.setup-card {
+  padding: 28px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(248, 205, 108, 0.14);
+  border: 1px solid rgba(248, 205, 108, 0.35);
+  color: var(--gold-300);
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.section-spacer {
+  margin-top: 28px;
+}
+
+/* Upload Dropzones */
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.upload-box {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--border-medium);
+  background: rgba(6, 9, 17, 0.55);
+  padding: 18px 16px;
+  text-align: center;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.upload-box:hover,
+.upload-box.dragover {
+  border-color: var(--gold-300);
+  background: rgba(248, 205, 108, 0.05);
+}
+
+.upload-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-surface);
+}
+
+.upload-thumb.wide {
+  width: 100%;
+  height: 72px;
+  border-radius: 12px;
+}
+
+.upload-placeholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-300);
+}
+
+.upload-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.upload-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.upload-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Ensure action buttons sit above hidden file input when removing */
+.upload-remove-btn {
+  position: relative;
+  z-index: 2;
+}
+
+/* Live Setup Preview Sidebar */
+.setup-preview-sticky {
+  position: sticky;
+  top: 94px;
+}
+
+.mini-hero-preview {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.mini-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+}
+
+.mini-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(5, 7, 12, 0.3), rgba(5, 7, 12, 0.86) 85%),
+    linear-gradient(180deg, rgba(5, 7, 12, 0.42), rgba(5, 7, 12, 0.86));
+}
+
+.mini-hero-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.mini-hero-logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  object-fit: cover;
+  padding: 4px;
+  background: rgba(8, 11, 20, 0.75);
+  border: 1px solid rgba(248, 205, 108, 0.45);
+  margin: 14px 0 10px;
+}
+
+.mini-hero-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mini-hero-date {
+  font-size: 0.82rem;
+  color: rgba(247, 248, 252, 0.78);
+  margin: 3px 0 16px;
+}
+
+.mini-hero-days {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold-100);
+  line-height: 1.05;
+}
+
+.mini-hero-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin-top: 4px;
+}
+
+.preview-note {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Profile page danger zone & stacked sections */
+.profile-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.danger-zone {
+  padding: 26px 28px;
+  border-color: rgba(255, 107, 122, 0.28);
+  background: rgba(28, 12, 18, 0.55);
+}
+
+.danger-zone h2 {
+  font-size: 1.05rem;
+  color: #ffc2c9;
+  margin-bottom: 6px;
+}
+
+.danger-zone p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.account-badge-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 24px;
+  font-size: 0.86rem;
+}
+
+.account-badge-bar .email {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+}
+
+.save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}

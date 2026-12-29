@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Raviya AgeClock</title>
+  <meta name="theme-color" content="#05070c" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/countdowns.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo/ageclock-mark.svg" alt="Raviya AgeClock" class="brand-mark" />
+        <div class="brand-text">
+          <span class="brand-name">Raviya AgeClock</span>
+          <span class="brand-tagline">Your Life. Every Second.</span>
+        </div>
+      </a>
+      <nav class="header-actions">
+        <a href="demo.html" class="btn btn-ghost btn-sm">Live Demo</a>
+        <a href="register.html" class="btn btn-secondary btn-sm">Create Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-wrapper">
+      <div id="serviceNotice" class="hidden"></div>
+
+      <div class="glass-card auth-card">
+        <div class="auth-header">
+          <img src="assets/logo/ageclock-mark.svg" alt="Raviya AgeClock" class="auth-logo" />
+          <h1>Welcome Back</h1>
+          <p id="authSubtitle">Sign in to manage all your saved birthdays.</p>
+        </div>
+
+        <div id="importBanner" class="alert alert-info hidden">
+          Your Live Demo birthday will be imported into your account after you sign in.
+        </div>
+
+        <div id="authAlert" class="alert hidden" role="alert"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail" class="form-label">Email Address</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="password-toggle" data-toggle-password="loginPassword" aria-label="Show password" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-meta-row">
+            <span class="form-hint" style="margin:0;">HTTP-only secure session</span>
+            <button type="button" id="showResetBtn" class="link-gold">Forgot password?</button>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block btn-lg">Sign In</button>
+        </form>
+
+        <!-- Forgot Password Panel -->
+        <section id="forgotPanel" class="auth-sub-panel hidden" aria-label="Forgot password">
+          <h2>Reset your password</h2>
+          <p>Enter your account email and we will send a reset link.</p>
+          <form id="forgotForm" novalidate>
+            <div class="form-group">
+              <label for="resetEmail" class="form-label">Account Email</label>
+              <input type="email" id="resetEmail" class="form-input" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button type="submit" id="resetSubmitBtn" class="btn btn-primary btn-sm" style="flex:1;">Send Reset Link</button>
+              <button type="button" id="cancelResetBtn" class="btn btn-secondary btn-sm">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Reset Password Panel (when ?resetToken=... is in URL) -->
+        <section id="resetTokenPanel" class="auth-sub-panel hidden" aria-label="Set new password">
+          <h2>Set a new password</h2>
+          <p>Choose a strong password for your Raviya AgeClock account.</p>
+          <form id="resetTokenForm" novalidate>
+            <div class="form-group">
+              <label for="newResetPassword" class="form-label">New Password</label>
+              <input type="password" id="newResetPassword" class="form-input" placeholder="Minimum 8 characters" minlength="8" autocomplete="new-password" required />
+            </div>
+            <div class="form-group">
+              <label for="confirmResetPassword" class="form-label">Confirm Password</label>
+              <input type="password" id="confirmResetPassword" class="form-input" placeholder="Re-enter password" autocomplete="new-password" required />
+            </div>
+            <button type="submit" id="saveResetPwdBtn" class="btn btn-primary btn-block">Update Password</button>
+          </form>
+        </section>
+
+        <div class="auth-demo-card">
+          <p style="margin-bottom:8px;">Want to try without signing up?</p>
+          <a href="demo.html" class="btn btn-secondary btn-sm btn-block">Try Live Demo (No Login)</a>
+        </div>
+
+        <p class="auth-footer-note">
+          Don’t have an account? <a href="register.html" id="registerLink" class="link-gold">Create one</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">Raviya AgeClock — Your Life. Every Second.</div>
+      <div class="footer-powered">POWERED BY CRYPTO RAVIYA</div>
+      <div class="footer-meta">Designed &amp; Developed by Raviya Official Developer • © 2026 Crypto Raviya</div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/demo-store.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

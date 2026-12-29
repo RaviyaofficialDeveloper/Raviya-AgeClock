@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Age Counter — Raviya AgeClock</title>
+  <meta name="theme-color" content="#05070c" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/countdowns.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- DEMO MODE Bar (only shown in ?mode=demo) -->
+  <div id="demoModeBar" class="demo-mode-bar hidden">
+    <div class="container">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">
+        <span class="demo-pill">Demo Mode</span>
+        <span>Saved locally in your browser — separate from registered accounts.</span>
+      </div>
+      <div class="demo-bar-actions">
+        <a href="demo.html" class="btn btn-secondary btn-sm">Edit Demo</a>
+        <a href="register.html?importDemo=1" class="btn btn-primary btn-sm">Save to Free Account</a>
+        <button type="button" id="clearDemoBtn" class="btn btn-danger btn-sm">Clear Demo Data</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="dashboard.html" class="brand-link" id="brandHomeLink">
+        <img src="assets/logo/ageclock-mark.svg" alt="Raviya AgeClock" class="brand-mark" />
+        <div class="brand-text">
+          <span class="brand-name">Raviya AgeClock</span>
+          <span class="brand-tagline">Your Life. Every Second.</span>
+        </div>
+      </a>
+
+      <!-- Authenticated Multi-Birthday Navigation -->
+      <nav class="app-nav hidden" id="appNav" aria-label="Account navigation">
+        <a href="dashboard.html" class="app-nav-link active">Dashboard</a>
+        <a href="countdowns.html" class="app-nav-link">My Countdowns</a>
+        <a href="birthday-form.html" class="app-nav-link">Add Birthday</a>
+        <a href="profile.html" class="app-nav-link">My Profile</a>
+      </nav>
+
+      <div class="header-actions" id="headerActionsAuth">
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm hidden">Logout</button>
+        <a href="register.html?importDemo=1" id="demoRegisterNavBtn" class="btn btn-primary btn-sm hidden">Create Account</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn hidden" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="pageLoader" class="page-loader">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Loading your personal AgeClock…</span>
+  </div>
+
+  <!-- Empty state for newly registered accounts with 0 birthdays -->
+  <main id="emptyMain" class="setup-main hidden" style="padding:56px 0 80px;">
+    <div class="container" style="max-width:680px;">
+      <section class="empty-state">
+        <div class="empty-state-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h2>Welcome to Raviya AgeClock!</h2>
+        <p>You haven't added any birthdays yet. Add your own birthday, family members, or friends to launch your first live AgeClock dashboard.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="birthday-form.html" class="btn btn-primary btn-lg">＋ Add First Birthday</a>
+          <a href="countdowns.html" class="btn btn-secondary btn-lg">My Countdowns</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <main id="dashboardMain" class="dashboard-main hidden">
+    <div class="container">
+      <!-- Quick Birthday Switcher (shown when account has 2+ birthdays) -->
+      <div id="switcherBar" class="dashboard-switcher hidden">
+        <div id="switcherPills" class="switcher-pills" role="navigation" aria-label="Switch birthday"></div>
+        <a href="countdowns.html" class="btn btn-secondary btn-sm">All Countdowns</a>
+      </div>
+
+      <!-- Main Hero Result Card (preserved existing gold + dark obsidian design) -->
+      <section class="age-hero" aria-label="Live Age Counter">
+        <img id="heroBgImg" src="assets/images/default-bg.jpg" alt="" class="age-hero-bg" />
+        <div class="age-hero-scrim"></div>
+
+        <div class="age-hero-content">
+          <span class="pill-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="heroBadgeText">Live Age Counter</span>
+          </span>
+
+          <div class="hero-logo-frame">
+            <img id="heroLogoImg" src="assets/logo/ageclock-mark.svg" alt="Personal logo" />
+          </div>
+
+          <h1 id="heroName" class="hero-name">—</h1>
+          <div id="heroRelationship" class="relationship-pill hidden"></div>
+
+          <div class="hero-birthdate" style="margin-top:10px;">
+            <span id="heroBirthDate">—</span>
+            <span id="heroTimezone" class="hero-tz-pill">Asia/Colombo</span>
+          </div>
+
+          <!-- DAYS Mode Grid (4 units) -->
+          <div id="daysCounterGrid" class="counter-grid" aria-live="off">
+            <div class="counter-box primary-unit">
+              <div id="daysVal" class="counter-value tabular">0</div>
+              <div class="counter-label">Days</div>
+            </div>
+            <div class="counter-box">
+              <div id="hoursVal" class="counter-value tabular">00</div>
+              <div class="counter-label">Hours</div>
+            </div>
+            <div class="counter-box">
+              <div id="minutesVal" class="counter-value tabular">00</div>
+              <div class="counter-label">Minutes</div>
+            </div>
+            <div class="counter-box">
+              <div id="secondsVal" class="counter-value tabular">00</div>
+              <div class="counter-label">Seconds</div>
+            </div>
+          </div>
+
+          <!-- YEARS Mode Grid (3 calendar units + live sub-ticker) -->
+          <div id="yearsCounterGrid" class="counter-grid mode-years hidden" aria-live="off">
+            <div class="counter-box primary-unit">
+              <div id="calYearsVal" class="counter-value tabular">0</div>
+              <div class="counter-label" id="calYearsLabel">Years</div>
+            </div>
+            <div class="counter-box">
+              <div id="calMonthsVal" class="counter-value tabular">0</div>
+              <div class="counter-label" id="calMonthsLabel">Months</div>
+            </div>
+            <div class="counter-box">
+              <div id="calDaysVal" class="counter-value tabular">0</div>
+              <div class="counter-label" id="calDaysLabel">Days</div>
+            </div>
+          </div>
+
+          <div id="yearsSubticker" class="years-subticker hidden">
+            <span>Today</span>
+            <strong id="calTimeSub">00:00:00</strong>
+          </div>
+
+          <!-- DAYS | YEARS Segmented Toggle -->
+          <div class="mode-toggle" role="tablist" aria-label="Counter display mode">
+            <button type="button" id="modeDaysBtn" class="mode-btn active" role="tab" aria-selected="true">Days</button>
+            <button type="button" id="modeYearsBtn" class="mode-btn" role="tab" aria-selected="false">Years</button>
+          </div>
+
+          <p id="heroSummary" class="hero-summary">—</p>
+
+          <div id="futureBanner" class="future-banner hidden">
+            This birth date is in the future. Edit it to start counting.
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Life Statistics Cards -->
+      <section class="stats-section" aria-label="Life statistics">
+        <div class="stats-header">
+          <h2>Life Statistics</h2>
+          <span>Updating every second</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-label">
+              <span>Months since</span>
+              <span class="stat-label-dot" aria-hidden="true"></span>
+            </div>
+            <div id="statMonths" class="stat-value tabular">0</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-label">
+              <span>Weeks since</span>
+              <span class="stat-label-dot" aria-hidden="true"></span>
+            </div>
+            <div id="statWeeks" class="stat-value tabular">0</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-label">
+              <span>Days since</span>
+              <span class="stat-label-dot" aria-hidden="true"></span>
+            </div>
+            <div id="statDays" class="stat-value tabular">0</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-label">
+              <span>Hours since</span>
+              <span class="stat-label-dot" aria-hidden="true"></span>
+            </div>
+            <div id="statHours" class="stat-value tabular">0</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-label">
+              <span>Minutes since</span>
+              <span class="stat-label-dot" aria-hidden="true"></span>
+            </div>
+            <div id="statMinutes" class="stat-value tabular">0</div>
+          </article>
+
+          <article class="stat-card live-highlight">
+            <div class="stat-label">
+              <span>Seconds since</span>
+              <span class="stat-label-dot" aria-hidden="true"></span>
+            </div>
+            <div id="statSeconds" class="stat-value tabular">0</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Compact Action Strip -->
+      <div class="dashboard-actions">
+        <div class="dashboard-actions-meta" id="dashboardMetaLabel">
+          Private dashboard
+        </div>
+        <div class="dashboard-actions-btns" id="dashboardActionBtns">
+          <a href="birthday-form.html" id="editCurrentBtn" class="btn btn-secondary btn-sm">Edit This Birthday</a>
+          <a href="countdowns.html" id="myCountdownsBtn" class="btn btn-secondary btn-sm">My Countdowns</a>
+          <a href="birthday-form.html" id="addAnotherBtn" class="btn btn-primary btn-sm">＋ Add Birthday</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">Raviya AgeClock — Your Life. Every Second.</div>
+      <div class="footer-powered">POWERED BY CRYPTO RAVIYA</div>
+      <div class="footer-meta">
+        Designed &amp; Developed by Raviya Official Developer •
+        <a href="https://age.cryptoraviya.com" target="_blank" rel="noopener">age.cryptoraviya.com</a>
+        • © 2026 Crypto Raviya
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.5.0/build/global/luxon.min.js"></script>
+  <script src="js/age-engine.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/demo-store.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

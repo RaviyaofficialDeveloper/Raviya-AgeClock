@@ -1,0 +1,228 @@
+/* ============================================================
+   Raviya AgeClock — Responsive Breakpoints (responsive.css)
+   Mobile-first polish matching the sleek phone screenshot layout
+   ============================================================ */
+
+/* Tablet (<= 900px) */
+@media (max-width: 900px) {
+  .landing-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    text-align: center;
+  }
+
+  .landing-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .landing-cta,
+  .landing-trust {
+    justify-content: center;
+  }
+
+  .features-strip {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 40px;
+  }
+
+  .setup-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-preview-sticky {
+    position: static;
+    order: -1;
+  }
+
+  .mini-hero-preview {
+    min-height: 230px;
+    padding: 22px 16px;
+  }
+}
+
+/* Mobile (<= 640px) */
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 62px;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .brand-name {
+    font-size: 0.96rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.62rem;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .btn {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+
+  .header-actions .btn-label-desktop {
+    display: none;
+  }
+
+  /* Dashboard Hero on Mobile */
+  .dashboard-main {
+    padding: 16px 0 44px;
+  }
+
+  .age-hero {
+    border-radius: 22px;
+    min-height: 400px;
+    padding: 30px 14px 28px;
+  }
+
+  .hero-logo-frame {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    margin: 16px 0 12px;
+  }
+
+  .hero-name {
+    font-size: 1.55rem;
+  }
+
+  .hero-birthdate {
+    font-size: 0.84rem;
+    gap: 6px;
+  }
+
+  .counter-grid {
+    gap: 8px;
+    margin: 22px 0 18px;
+  }
+
+  .counter-box {
+    padding: 14px 6px 12px;
+    border-radius: 14px;
+  }
+
+  .counter-value {
+    font-size: clamp(1.32rem, 6.2vw, 1.95rem);
+  }
+
+  .counter-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    margin-top: 5px;
+  }
+
+  .mode-btn {
+    padding: 8px 20px;
+    font-size: 0.74rem;
+  }
+
+  .hero-summary {
+    font-size: 0.86rem;
+  }
+
+  /* 2-column compact statistics grid on phone (matches screenshot!) */
+  .stats-section {
+    margin-top: 22px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 15px 14px;
+    border-radius: 14px;
+  }
+
+  .stat-label {
+    font-size: 0.74rem;
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-size: clamp(1.1rem, 4.6vw, 1.38rem);
+  }
+
+  /* Forms & Setup */
+  .form-row,
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-card,
+  .danger-zone {
+    padding: 20px 16px;
+  }
+
+  .auth-card {
+    padding: 28px 20px;
+  }
+
+  .dashboard-actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .dashboard-actions-btns {
+    justify-content: center;
+  }
+
+  .save-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .save-bar .btn {
+    width: 100%;
+  }
+
+  .toast-container {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .toast {
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+/* Very small phones (<= 380px) */
+@media (max-width: 380px) {
+  .features-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-digits {
+    gap: 6px;
+  }
+
+  .preview-unit strong {
+    font-size: 1.15rem;
+  }
+
+  .counter-value {
+    font-size: 1.18rem;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+}

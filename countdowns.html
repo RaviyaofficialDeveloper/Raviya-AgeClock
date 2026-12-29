@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Countdowns — Raviya AgeClock</title>
+  <meta name="theme-color" content="#05070c" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/countdowns.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="dashboard.html" class="brand-link">
+        <img src="assets/logo/ageclock-mark.svg" alt="Raviya AgeClock" class="brand-mark" />
+        <div class="brand-text">
+          <span class="brand-name">Raviya AgeClock</span>
+          <span class="brand-tagline">Your Life. Every Second.</span>
+        </div>
+      </a>
+
+      <nav class="app-nav" id="appNav" aria-label="Account navigation">
+        <a href="dashboard.html" class="app-nav-link">Dashboard</a>
+        <a href="countdowns.html" class="app-nav-link active">My Countdowns</a>
+        <a href="birthday-form.html" class="app-nav-link">Add Birthday</a>
+        <a href="profile.html" class="app-nav-link">My Profile</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Logout</button>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="pageLoader" class="page-loader">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Loading your birthdays…</span>
+  </div>
+
+  <main id="countdownsMain" class="setup-main hidden" style="padding:36px 0 64px;">
+    <div class="container">
+      <div id="serviceNotice" class="hidden"></div>
+
+      <div class="page-intro">
+        <div>
+          <span class="pill-badge">Multi-Birthday Manager</span>
+          <h1>My Countdowns</h1>
+          <p>Manage unlimited birthdays for yourself, family members, friends, and loved ones.</p>
+        </div>
+        <a href="birthday-form.html" class="btn btn-primary">
+          ＋ Add New Birthday
+        </a>
+      </div>
+
+      <div class="countdowns-toolbar" id="toolbar">
+        <div class="toolbar-search-group">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="searchInput" class="form-input" placeholder="Search by name or relationship…" aria-label="Search birthdays" />
+          </div>
+          <select id="sortSelect" class="form-select sort-select" aria-label="Sort birthdays">
+            <option value="newest">Sort: Newest</option>
+            <option value="name">Sort: Name (A–Z)</option>
+            <option value="birthDateAsc">Sort: Oldest First</option>
+            <option value="birthDateDesc">Sort: Youngest First</option>
+          </select>
+        </div>
+        <div id="countBadge" class="form-hint" style="font-family:var(--font-mono);margin:0;">0 saved</div>
+      </div>
+
+      <div id="countdownsGrid" class="countdowns-grid"></div>
+
+      <section id="emptyState" class="empty-state hidden">
+        <div class="empty-state-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h2>No birthdays saved yet</h2>
+        <p>Add your own birthday, your parents, siblings, or friends — each one gets its own live age dashboard, custom logo, and background photo.</p>
+        <a href="birthday-form.html" class="btn btn-primary btn-lg">Add Your First Birthday</a>
+      </section>
+    </div>
+  </main>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <h3 id="deleteModalTitle">Delete this birthday?</h3>
+      <p id="deleteModalDesc">This will permanently remove this birthday record and its custom logo and background photo.</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-secondary btn-sm">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger btn-sm">Delete Birthday</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">Raviya AgeClock — Your Life. Every Second.</div>
+      <div class="footer-powered">POWERED BY CRYPTO RAVIYA</div>
+      <div class="footer-meta">Designed &amp; Developed by Raviya Official Developer • age.cryptoraviya.com • © 2026 Crypto Raviya</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.5.0/build/global/luxon.min.js"></script>
+  <script src="js/age-engine.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/countdowns.js"></script>
+</body>
+</html>

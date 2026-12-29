@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Raviya AgeClock</title>
+  <meta name="theme-color" content="#05070c" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/countdowns.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo/ageclock-mark.svg" alt="Raviya AgeClock" class="brand-mark" />
+        <div class="brand-text">
+          <span class="brand-name">Raviya AgeClock</span>
+          <span class="brand-tagline">Your Life. Every Second.</span>
+        </div>
+      </a>
+      <nav class="header-actions">
+        <a href="demo.html" class="btn btn-ghost btn-sm">Live Demo</a>
+        <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-wrapper">
+      <div id="serviceNotice" class="hidden"></div>
+
+      <div class="glass-card auth-card">
+        <div class="auth-header">
+          <img src="assets/logo/ageclock-mark.svg" alt="Raviya AgeClock" class="auth-logo" />
+          <h1>Create Your Account</h1>
+          <p>Save unlimited birthdays with custom cropped logos and backgrounds.</p>
+        </div>
+
+        <div id="importBanner" class="alert alert-info hidden">
+          Your saved Live Demo birthday will be imported into your new account automatically after signup.
+        </div>
+
+        <div id="authAlert" class="alert hidden" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="registerName" class="form-label">Your Name</label>
+            <input type="text" id="registerName" class="form-input" placeholder="e.g., Raviya Official Developer" maxlength="80" autocomplete="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail" class="form-label">Email Address</label>
+            <input type="email" id="registerEmail" class="form-input" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword" class="form-label">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="registerPassword" class="form-input" placeholder="Minimum 8 characters" minlength="8" autocomplete="new-password" required />
+              <button type="button" class="password-toggle" data-toggle-password="registerPassword" aria-label="Show password" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div id="passwordStrength" class="password-strength" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="form-hint" id="strengthLabel">Use at least 8 characters with letters and numbers.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="registerConfirm" class="form-label">Confirm Password</label>
+            <input type="password" id="registerConfirm" class="form-input" placeholder="Re-enter your password" autocomplete="new-password" required />
+          </div>
+
+          <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block btn-lg">
+            Create Free Account
+          </button>
+        </form>
+
+        <p class="auth-footer-note">
+          Already have an account? <a href="login.html" id="loginLink" class="link-gold">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">Raviya AgeClock — Your Life. Every Second.</div>
+      <div class="footer-powered">POWERED BY CRYPTO RAVIYA</div>
+      <div class="footer-meta">Designed &amp; Developed by Raviya Official Developer • © 2026 Crypto Raviya</div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/demo-store.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

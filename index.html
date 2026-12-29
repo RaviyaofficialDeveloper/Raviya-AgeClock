@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raviya AgeClock — Your Life. Every Second.</title>
+  <meta name="description" content="A multi-birthday live age counter platform powered by Crypto Raviya. Track every day, hour, minute, and second for yourself, family, and friends with custom logos and backgrounds." />
+  <meta name="theme-color" content="#05070c" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/countdowns.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo/ageclock-mark.svg" alt="Raviya AgeClock" class="brand-mark" />
+        <div class="brand-text">
+          <span class="brand-name">Raviya AgeClock</span>
+          <span class="brand-tagline">Your Life. Every Second.</span>
+        </div>
+      </a>
+      <nav class="header-actions" aria-label="Primary navigation">
+        <a href="demo.html" class="btn btn-ghost btn-sm" id="navDemoBtn">Live Demo</a>
+        <a href="login.html" class="btn btn-ghost btn-sm" id="navLoginBtn">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" id="navRegisterBtn">Get Started</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm hidden" id="navDashboardBtn">My AgeClock</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="landing-main">
+    <div class="container">
+      <section class="landing-grid">
+        <div class="landing-copy">
+          <span class="pill-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            Multi-Birthday Live Age Counter
+          </span>
+          <h1>Your Life.<br /><span class="accent">Every Second.</span></h1>
+          <p class="landing-lead">
+            Track unlimited birthdays for yourself, your parents, siblings, and friends in one private account. Crop your own logo and background photo, and watch every age tick live every second.
+          </p>
+          <div class="landing-cta">
+            <a href="demo.html" class="btn btn-primary btn-lg" id="tryDemoBtn">
+              Try Live Demo
+            </a>
+            <a href="register.html" class="btn btn-secondary btn-lg">Create Free Account</a>
+            <a href="login.html" class="btn btn-ghost btn-lg">Sign In</a>
+          </div>
+          <div class="landing-trust">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Unlimited birthdays
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              DAYS &amp; YEARS live
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              Built-in photo editor
+            </span>
+          </div>
+        </div>
+
+        <aside class="preview-card" aria-label="Live age counter preview">
+          <img src="assets/images/default-bg.jpg" alt="" class="preview-bg" />
+          <div class="preview-scrim"></div>
+          <div class="preview-content">
+            <span class="pill-badge">
+              <span class="live-dot" aria-hidden="true"></span>
+              Live Age Counter
+            </span>
+            <img src="assets/logo/ageclock-mark.svg" alt="Preview personal logo" class="preview-logo" />
+            <div class="preview-name">Raviya Official Developer</div>
+            <div class="preview-date" id="previewDate">Tuesday, November 27, 2007</div>
+            <div class="preview-digits tabular">
+              <div class="preview-unit">
+                <strong id="prevDays">—</strong>
+                <span>Days</span>
+              </div>
+              <div class="preview-unit">
+                <strong id="prevHours">—</strong>
+                <span>Hours</span>
+              </div>
+              <div class="preview-unit">
+                <strong id="prevMinutes">—</strong>
+                <span>Min</span>
+              </div>
+              <div class="preview-unit">
+                <strong id="prevSeconds">—</strong>
+                <span>Sec</span>
+              </div>
+            </div>
+            <div class="preview-caption" id="previewSummary">Live preview • Asia/Colombo</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="features-strip" aria-label="Key features">
+        <article class="feature-tile">
+          <div class="feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>My Countdowns</h3>
+          <p>Save unlimited birthdays for Father, Mother, siblings, and friends under one private account.</p>
+        </article>
+        <article class="feature-tile">
+          <div class="feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.13 1 6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13 16 6a2 2 0 0 1 2 2v15"/></svg>
+          </div>
+          <h3>Photo &amp; Logo Editor</h3>
+          <p>Crop, zoom, rotate, and reposition every birthday’s logo and background before saving.</p>
+        </article>
+        <article class="feature-tile">
+          <div class="feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Instant Live Demo</h3>
+          <p>Try the full dashboard right in your browser with no login — and import it later when you register.</p>
+        </article>
+        <article class="feature-tile">
+          <div class="feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Secure Cloud Sync</h3>
+          <p>MongoDB Atlas, JWT HTTP-only cookies, bcrypt hashing, Cloudinary storage, and bilingual welcome emails.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">Raviya AgeClock — Your Life. Every Second.</div>
+      <div class="footer-powered">POWERED BY CRYPTO RAVIYA</div>
+      <div class="footer-meta">
+        Designed &amp; Developed by Raviya Official Developer •
+        <a href="https://age.cryptoraviya.com" target="_blank" rel="noopener">age.cryptoraviya.com</a>
+        • © 2026 Crypto Raviya
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.5.0/build/global/luxon.min.js"></script>
+  <script src="js/age-engine.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/demo-store.js"></script>
+  <script>
+    (function () {
+      function tickPreview() {
+        const res = window.AgeEngine.calculateAge({
+          birthDate: '2007-11-27',
+          birthTime: null,
+          timezone: 'Asia/Colombo',
+        });
+        if (!res.valid) return;
+        document.getElementById('prevDays').textContent = window.AgeEngine.formatNumber(res.daysMode.days);
+        document.getElementById('prevHours').textContent = window.AgeEngine.pad2(res.daysMode.hours);
+        document.getElementById('prevMinutes').textContent = window.AgeEngine.pad2(res.daysMode.minutes);
+        document.getElementById('prevSeconds').textContent = window.AgeEngine.pad2(res.daysMode.seconds);
+        document.getElementById('previewSummary').textContent = `${res.summaryText} • ${res.zone}`;
+      }
+      tickPreview();
+      setInterval(tickPreview, 1000);
+
+      // Show "Open Saved Demo" shortcut if local demo already exists
+      if (window.DemoStore && window.DemoStore.hasDemo()) {
+        const tryBtn = document.getElementById('tryDemoBtn');
+        tryBtn.textContent = 'Open My Live Demo';
+        tryBtn.href = 'dashboard.html?mode=demo';
+      }
+
+      // Check active backend session gracefully (ignore if DB isn't configured yet)
+      window.AgeClockAPI.auth.me().then(() => {
+        document.getElementById('navLoginBtn').classList.add('hidden');
+        document.getElementById('navRegisterBtn').classList.add('hidden');
+        document.getElementById('navDashboardBtn').classList.remove('hidden');
+      }).catch(() => {});
+    })();
+  </script>
+</body>
+</html>

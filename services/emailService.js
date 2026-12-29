@@ -19,6 +19,10 @@ function getTransporter() {
         user: env.email.user,
         pass: env.email.pass,
       },
+      // Safe timeouts so SMTP never hangs a Vercel serverless invocation
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 10000,
     });
   }
   return transporter;
@@ -27,7 +31,7 @@ function getTransporter() {
 async function sendMail({ to, subject, html, text }) {
   const tx = getTransporter();
   if (!tx) {
-    console.warn('[Email] SMTP credentials not configured in .env — skipping email to:', to);
+    console.warn('[Email] SMTP credentials not configured — skipping email to:', to);
     return { sent: false, reason: 'EMAIL_NOT_CONFIGURED' };
   }
 
@@ -48,8 +52,9 @@ async function sendMail({ to, subject, html, text }) {
   }
 }
 
-async function sendWelcomeEmail({ to, name, verifyUrl }) {
-  const dashboardUrl = `${env.appUrl}/dashboard.html`;
+async function sendWelcomeEmail({ to, name, verifyUrl, appUrl }) {
+  const baseUrl = (appUrl || env.appUrl).replace(/\/+$/, '');
+  const dashboardUrl = `${baseUrl}/dashboard.html`;
   const msg = buildWelcomeEmail({ name, dashboardUrl, verifyUrl, appName: env.appName });
   return sendMail({ to, ...msg });
 }

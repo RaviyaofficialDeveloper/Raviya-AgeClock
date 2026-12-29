@@ -10,10 +10,30 @@ function isPlaceholder(value) {
   return /^(YOUR_|REPLACE_|CHANGE_ME)/i.test(trimmed);
 }
 
+const isVercel = Boolean(process.env.VERCEL);
+const nodeEnv = process.env.NODE_ENV || (isVercel ? 'production' : 'development');
+const isProd = nodeEnv === 'production';
+
+function resolveDefaultAppUrl() {
+  const explicit = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  if (explicit && !isPlaceholder(explicit)) {
+    return explicit;
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`.replace(/\/+$/, '');
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`.replace(/\/+$/, '');
+  }
+  return 'http://localhost:5000';
+}
+
 const config = {
   port: Number(process.env.PORT) || 5000,
-  nodeEnv: process.env.NODE_ENV || 'development',
-  isProd: process.env.NODE_ENV === 'production',
+  nodeEnv,
+  isProd,
+  isVercel,
+  isHttps: isProd || isVercel,
 
   // MongoDB Atlas
   mongodbUri: (process.env.MONGODB_URI || '').trim(),
@@ -39,7 +59,7 @@ const config = {
 
   // Website Branding
   appName: (process.env.APP_NAME || 'Raviya AgeClock').trim(),
-  appUrl: (process.env.APP_URL || 'http://localhost:5000').trim().replace(/\/+$/, ''),
+  appUrl: resolveDefaultAppUrl(),
   supportEmail: (process.env.SUPPORT_EMAIL || '').trim(),
 
   // Cloudinary

@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('assert');
-const eng = require('../js/age-engine.js');
+const eng = require('../public/js/age-engine.js');
 
 // 1. Standard birthday example (Raviya)
 const r1 = eng.calculateAge({

@@ -1,5 +1,6 @@
 'use strict';
 
+const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
@@ -18,9 +19,10 @@ const birthdayRoutes = require('./routes/birthdayRoutes');
 const profileRoutes = require('./routes/profileRoutes');
 
 const app = express();
+const PUBLIC_DIR = path.join(__dirname, 'public');
 
-// Trust proxy when deployed behind Render / Vercel / Nginx for secure cookies
-if (env.isProd) {
+// Trust proxy behind Vercel / Render / Nginx so secure cookies & rate limits work
+if (env.isProd || env.isVercel) {
   app.set('trust proxy', 1);
 }
 
@@ -47,9 +49,27 @@ app.use(
   })
 );
 
+// Build allowed CORS origins cleanly for production + Vercel previews + local dev
+const ALLOWED_ORIGINS = new Set([
+  env.appUrl,
+  'https://ageclock.cryptoraviya.com',
+  'https://age.cryptoraviya.com',
+]);
+if (process.env.VERCEL_URL) {
+  ALLOWED_ORIGINS.add(`https://${process.env.VERCEL_URL}`);
+}
+
 app.use(
   cors({
-    origin: env.isProd ? [env.appUrl] : true,
+    origin: (origin, callback) => {
+      // Allow same-origin / server-to-server requests with no Origin header
+      if (!origin) return callback(null, true);
+      if (!env.isProd && !env.isVercel) return callback(null, true);
+      if (ALLOWED_ORIGINS.has(origin) || /\.vercel\.app$/i.test(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
     credentials: true,
   })
 );
@@ -58,8 +78,24 @@ app.use(cookieParser());
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
-// Block accidental direct access to backend internals & secrets
-const BLOCKED_PREFIXES = ['/config', '/models', '/controllers', '/routes', '/middleware', '/services', '/templates', '/utils', '/database', '/.env', '/package.json', '/package-lock.json', '/server.js'];
+// Block direct access to backend internals & secret files
+const BLOCKED_PREFIXES = [
+  '/config',
+  '/models',
+  '/controllers',
+  '/routes',
+  '/middleware',
+  '/services',
+  '/templates',
+  '/utils',
+  '/database',
+  '/tests',
+  '/.env',
+  '/package.json',
+  '/package-lock.json',
+  '/vercel.json',
+  '/server.js',
+];
 app.use((req, res, next) => {
   const lower = req.path.toLowerCase();
   if (BLOCKED_PREFIXES.some((p) => lower === p || lower.startsWith(p + '/'))) {
@@ -72,11 +108,15 @@ app.use((req, res, next) => {
 app.use('/api', apiLimiter);
 
 // Safe health endpoint (exposes boolean status only, NEVER credentials)
-app.get('/api/health', (req, res) => {
+app.get('/api/health', async (req, res) => {
+  if (env.isMongoConfigured() && !getDBStatus().connected) {
+    await connectDB();
+  }
   const db = getDBStatus();
   res.json({
     ok: true,
     app: env.appName,
+    runtime: env.isVercel ? 'vercel' : 'node',
     services: {
       mongodb: db,
       email: { configured: emailService.isConfigured() },
@@ -90,10 +130,15 @@ app.use('/api/auth', authRoutes);
 app.use('/api/birthdays', birthdayRoutes);
 app.use('/api/profile', profileRoutes);
 
-// Static Frontend Assets (explicitly serve only public frontend directories + root HTML)
-app.use('/css', express.static(path.join(__dirname, 'css')));
-app.use('/js', express.static(path.join(__dirname, 'js')));
-app.use('/assets', express.static(path.join(__dirname, 'assets')));
+// Catch unknown API routes cleanly before static fallback
+app.all('/api/*', (req, res) => {
+  res.status(404).json({ success: false, message: 'API endpoint not found.' });
+});
+
+// Static Frontend Assets (Vercel serves public/ directly via CDN; Express serves it locally and as fallback)
+if (fs.existsSync(PUBLIC_DIR)) {
+  app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
+}
 
 const PUBLIC_PAGES = new Set([
   '/',
@@ -108,15 +153,28 @@ const PUBLIC_PAGES = new Set([
   '/setup.html',
 ]);
 
-app.get('*', (req, res, next) => {
-  if (req.path.startsWith('/api/')) {
-    return res.status(404).json({ success: false, message: 'API endpoint not found.' });
+app.get('*', (req, res) => {
+  const clean = req.path === '/' ? 'index.html' : req.path.replace(/^\/+/, '');
+  const candidate = path.join(PUBLIC_DIR, clean);
+
+  // Guard against path traversal and missing files (never throw ENOENT)
+  if (
+    candidate.startsWith(PUBLIC_DIR) &&
+    (PUBLIC_PAGES.has(req.path) || PUBLIC_PAGES.has('/' + clean)) &&
+    fs.existsSync(candidate)
+  ) {
+    return res.sendFile(candidate);
   }
-  const clean = req.path === '/' ? '/index.html' : req.path;
-  if (PUBLIC_PAGES.has(req.path) || PUBLIC_PAGES.has(clean)) {
-    return res.sendFile(path.join(__dirname, clean));
+
+  const fallback = path.join(PUBLIC_DIR, 'index.html');
+  if (fs.existsSync(fallback)) {
+    return res.status(404).sendFile(fallback);
   }
-  return res.status(404).sendFile(path.join(__dirname, 'index.html'));
+
+  return res.status(404).json({
+    success: false,
+    message: 'Page not found.',
+  });
 });
 
 // Global error handler
@@ -129,7 +187,7 @@ function startServer() {
     console.log(`   Email SMTP configured: ${emailService.isConfigured()}`);
     console.log(`   Cloudinary configured: ${imageService.isConfigured()}\n`);
   });
-  // Connect asynchronously so http://localhost:5000 responds immediately
+  // Connect asynchronously locally so http://localhost:5000 responds immediately
   connectDB();
 }
 

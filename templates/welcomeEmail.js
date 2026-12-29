@@ -11,7 +11,7 @@ function escapeHtml(str) {
 
 function buildWelcomeEmail({ name, dashboardUrl, verifyUrl, appName = 'Raviya AgeClock' }) {
   const safeName = escapeHtml(name || 'Friend');
-  const safeDash = escapeHtml(dashboardUrl || 'https://age.cryptoraviya.com/dashboard.html');
+  const safeDash = escapeHtml(dashboardUrl || 'https://ageclock.cryptoraviya.com/dashboard.html');
   const safeVerify = verifyUrl ? escapeHtml(verifyUrl) : null;
 
   const subject = 'Welcome to Raviya AgeClock! Your Life, Every Second.';
@@ -66,6 +66,60 @@ function buildWelcomeEmail({ name, dashboardUrl, verifyUrl, appName = 'Raviya Ag
               </h1>
               <p style="margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f8cd6c;font-weight:700;">
                 Your Life. Every Second.
+              </p>
+            </td>
+          </tr>
+
+          <!-- SINHALA SECTION -->
+          <tr>
+            <td style="padding:26px 32px 26px 32px;font-size:15px;line-height:1.75;color:#d6dce8;">
+              <p style="margin:0 0 12px 0;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#f8cd6c;font-weight:700;">
+                සිංහල අනුවාදය
+              </p>
+              <h2 style="margin:0 0 14px 0;font-size:20px;line-height:1.35;color:#ffffff;">
+                ආයුබෝවන් ${safeName},
+              </h2>
+              <p style="margin:0 0 12px 0;">
+                <strong style="color:#ffffff;">Raviya AgeClock</strong> වෙත ඔබව සාදරයෙන් පිළිගනිමු!
+              </p>
+              <p style="margin:0 0 14px 0;">
+                <strong style="color:#f8cd6c;">Crypto Raviya</strong> සන්නාමය යටතේ, <strong style="color:#ffffff;">Raviya Official Developer</strong> විසින් නිර්මාණය කරන ලද මෙම වේදිකාවට ඔබ සම්බන්ධ වීම පිළිබඳව අපි සතුටු වෙමු.
+              </p>
+              <p style="margin:0 0 12px 0;">
+                Raviya AgeClock මඟින් ඔබට ඕනෑම පුද්ගලයෙකුගේ උපන්දිනය ඇතුළත් කර එම උපන්දිනයේ සිට මේ දක්වා ගතවී ඇති කාලය සජීවීව ගණනය කර බැලීමට හැකියාව ලැබේ.
+              </p>
+              <p style="margin:0 0 10px 0;font-weight:700;color:#ffffff;">ඔබට මෙහිදී කළ හැකි දේ:</p>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 18px 0;background:#0e1526;border:1px solid #1e2a45;border-radius:12px;">
+                <tr>
+                  <td style="padding:16px 20px;font-size:14px;line-height:1.9;color:#d6dce8;">
+                    &#10022; එකම ගිණුමක් යටතේ අවශ්‍ය තරම් උපන්දින එකතු කර කළමනාකරණය කිරීම.<br/>
+                    &#10022; මව, පියා, සහෝදර සහෝදරියන්, මිතුරන් සහ ඔබ කැමති ඕනෑම අයෙකුගේ උපන්දින එකතු කිරීම.<br/>
+                    &#10022; එක් එක් පුද්ගලයාගේ වයස <strong style="color:#f8cd6c;">DAYS</strong> හෝ <strong style="color:#f8cd6c;">YEARS</strong> ආකාරයෙන් සජීවීව බැලීම.<br/>
+                    &#10022; සෑම උපන්දිනයකටම ඔබේම Logo එකක් සහ Background Photo එකක් එක් කර අලංකාර කරගැනීම.<br/>
+                    &#10022; ඔබේ උපන්දින තොරතුරු අවශ්‍ය ඕනෑම වේලාවක සංස්කරණය කිරීම සහ කළමනාකරණය කිරීම.<br/>
+                    &#10022; ඕනෑම වේලාවක ඔබේ ගිණුමට Login වී කලින් Save කළ තොරතුරු නැවත බැලීම.
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0 0 16px 0;">
+                ඔබ එකතු කරන උපන්දින සහ පුද්ගලික සැකසුම් ඔබේ ගිණුමේ සුරක්ෂිතව තැන්පත් වේ.<br/>
+                දැන්ම ඔබේ AgeClock අත්දැකීම ආරම්භ කරන්න.
+              </p>
+              <table role="presentation" cellspacing="0" cellpadding="0" style="margin:18px 0;">
+                <tr>
+                  <td align="center" style="border-radius:999px;background:#162440;border:1px solid #f8cd6c;">
+                    <a href="${safeDash}" style="display:inline-block;padding:12px 26px;font-size:14px;font-weight:700;color:#ffe39e;text-decoration:none;border-radius:999px;">
+                      මගේ AGECLOCK වෙත යන්න
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0;font-size:13px;color:#a8b2c7;">
+                Raviya AgeClock තෝරාගැනීම පිළිබඳව ඔබට ස්තූතියි!<br/>
+                ඔබේ ජීවිතයේ සෑම තත්පරයක්ම වටිනාකමකින් යුක්තයි.<br/>
+                <strong style="color:#f8cd6c;">ඔබේ ජීවිතය. සෑම තත්පරයක්ම.</strong><br/>
+                නිර්මාණය සහ සංවර්ධනය: Raviya Official Developer.<br/>
+                Powered by Crypto Raviya.
               </p>
             </td>
           </tr>
@@ -134,67 +188,13 @@ function buildWelcomeEmail({ name, dashboardUrl, verifyUrl, appName = 'Raviya Ag
             </td>
           </tr>
 
-          <!-- SINHALA SECTION -->
-          <tr>
-            <td style="padding:26px 32px 26px 32px;font-size:15px;line-height:1.75;color:#d6dce8;">
-              <p style="margin:0 0 12px 0;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#f8cd6c;font-weight:700;">
-                සිංහල අනුවාදය
-              </p>
-              <h2 style="margin:0 0 14px 0;font-size:20px;line-height:1.35;color:#ffffff;">
-                ආයුබෝවන් ${safeName},
-              </h2>
-              <p style="margin:0 0 12px 0;">
-                <strong style="color:#ffffff;">Raviya AgeClock</strong> වෙත ඔබව සාදරයෙන් පිළිගනිමු!
-              </p>
-              <p style="margin:0 0 14px 0;">
-                <strong style="color:#f8cd6c;">Crypto Raviya</strong> සන්නාමය යටතේ, <strong style="color:#ffffff;">Raviya Official Developer</strong> විසින් නිර්මාණය කරන ලද මෙම වේදිකාවට ඔබ සම්බන්ධ වීම පිළිබඳව අපි සතුටු වෙමු.
-              </p>
-              <p style="margin:0 0 12px 0;">
-                Raviya AgeClock මඟින් ඔබට ඕනෑම පුද්ගලයෙකුගේ උපන්දිනය ඇතුළත් කර එම උපන්දිනයේ සිට මේ දක්වා ගතවී ඇති කාලය සජීවීව ගණනය කර බැලීමට හැකියාව ලැබේ.
-              </p>
-              <p style="margin:0 0 10px 0;font-weight:700;color:#ffffff;">ඔබට මෙහිදී කළ හැකි දේ:</p>
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 18px 0;background:#0e1526;border:1px solid #1e2a45;border-radius:12px;">
-                <tr>
-                  <td style="padding:16px 20px;font-size:14px;line-height:1.9;color:#d6dce8;">
-                    &#10022; එකම ගිණුමක් යටතේ අවශ්‍ය තරම් උපන්දින එකතු කර කළමනාකරණය කිරීම.<br/>
-                    &#10022; මව, පියා, සහෝදර සහෝදරියන්, මිතුරන් සහ ඔබ කැමති ඕනෑම අයෙකුගේ උපන්දින එකතු කිරීම.<br/>
-                    &#10022; එක් එක් පුද්ගලයාගේ වයස <strong style="color:#f8cd6c;">DAYS</strong> හෝ <strong style="color:#f8cd6c;">YEARS</strong> ආකාරයෙන් සජීවීව බැලීම.<br/>
-                    &#10022; සෑම උපන්දිනයකටම ඔබේම Logo එකක් සහ Background Photo එකක් එක් කර අලංකාර කරගැනීම.<br/>
-                    &#10022; ඔබේ උපන්දින තොරතුරු අවශ්‍ය ඕනෑම වේලාවක සංස්කරණය කිරීම සහ කළමනාකරණය කිරීම.<br/>
-                    &#10022; ඕනෑම වේලාවක ඔබේ ගිණුමට Login වී කලින් Save කළ තොරතුරු නැවත බැලීම.
-                  </td>
-                </tr>
-              </table>
-              <p style="margin:0 0 16px 0;">
-                ඔබ එකතු කරන උපන්දින සහ පුද්ගලික සැකසුම් ඔබේ ගිණුමේ සුරක්ෂිතව තැන්පත් වේ.<br/>
-                දැන්ම ඔබේ AgeClock අත්දැකීම ආරම්භ කරන්න.
-              </p>
-              <table role="presentation" cellspacing="0" cellpadding="0" style="margin:18px 0;">
-                <tr>
-                  <td align="center" style="border-radius:999px;background:#162440;border:1px solid #f8cd6c;">
-                    <a href="${safeDash}" style="display:inline-block;padding:12px 26px;font-size:14px;font-weight:700;color:#ffe39e;text-decoration:none;border-radius:999px;">
-                      මගේ AGECLOCK වෙත යන්න
-                    </a>
-                  </td>
-                </tr>
-              </table>
-              <p style="margin:0;font-size:13px;color:#a8b2c7;">
-                Raviya AgeClock තෝරාගැනීම පිළිබඳව ඔබට ස්තූතියි!<br/>
-                ඔබේ ජීවිතයේ සෑම තත්පරයක්ම වටිනාකමකින් යුක්තයි.<br/>
-                <strong style="color:#f8cd6c;">ඔබේ ජීවිතය. සෑම තත්පරයක්ම.</strong><br/>
-                නිර්මාණය සහ සංවර්ධනය: Raviya Official Developer.<br/>
-                Powered by Crypto Raviya.
-              </p>
-            </td>
-          </tr>
-
           ${verifyBlock}
 
           <!-- Footer -->
           <tr>
             <td align="center" style="padding:20px 32px 28px 32px;background:#070a12;border-top:1px solid #182033;font-size:12px;line-height:1.6;color:#707c96;">
               <strong style="color:#f8cd6c;letter-spacing:1.4px;">POWERED BY CRYPTO RAVIYA</strong><br/>
-              Designed &amp; Developed by Raviya Official Developer • age.cryptoraviya.com<br/>
+              Designed &amp; Developed by Raviya Official Developer • ageclock.cryptoraviya.com<br/>
               © 2026 Crypto Raviya
             </td>
           </tr>

@@ -4,15 +4,15 @@ const dns = require('dns');
 const mongoose = require('mongoose');
 const env = require('./env');
 
-let isConnected = false;
-
-async function connectOnce() {
-  await mongoose.connect(env.mongodbUri, {
-    serverSelectionTimeoutMS: 8000,
-  });
+// Reuse MongoDB connection across Vercel warm serverless invocations
+let cached = globalThis.__ageclockMongoose;
+if (!cached) {
+  cached = globalThis.__ageclockMongoose = { conn: null, promise: null };
 }
 
 async function ensureSrvResolvable(uri) {
+  // Vercel/cloud DNS handles SRV cleanly; only run the quick DNS fallback locally
+  if (env.isVercel) return;
   const match = uri.match(/^mongodb\+srv:\/\/(?:[^@/]+@)?([^/?]+)/i);
   if (!match) return;
   const srvHost = `_mongodb._tcp.${match[1]}`;
@@ -33,21 +33,37 @@ async function ensureSrvResolvable(uri) {
 async function connectDB() {
   if (!env.isMongoConfigured()) {
     console.warn(
-      '[MongoDB] MONGODB_URI is not configured yet in .env. Server will start, and Live Demo works locally; add MONGODB_URI to enable accounts & saved birthdays.'
+      '[MongoDB] MONGODB_URI is not configured yet. Add MONGODB_URI to enable accounts & saved birthdays.'
     );
     return false;
   }
 
+  // Already connected and healthy
+  if (cached.conn && mongoose.connection.readyState === 1) {
+    return true;
+  }
+
   mongoose.set('strictQuery', true);
 
+  if (!cached.promise) {
+    cached.promise = (async () => {
+      await ensureSrvResolvable(env.mongodbUri);
+      await mongoose.connect(env.mongodbUri, {
+        serverSelectionTimeoutMS: 8000,
+        maxPoolSize: env.isVercel ? 5 : 10,
+        bufferCommands: false,
+      });
+      return mongoose;
+    })();
+  }
+
   try {
-    await ensureSrvResolvable(env.mongodbUri);
-    await connectOnce();
-    isConnected = true;
+    cached.conn = await cached.promise;
     console.log('[MongoDB] Connected successfully.');
     return true;
   } catch (err) {
-    isConnected = false;
+    cached.promise = null;
+    cached.conn = null;
     console.error('[MongoDB] Connection failed:', err.message);
     return false;
   }
@@ -56,7 +72,7 @@ async function connectDB() {
 function getDBStatus() {
   return {
     configured: env.isMongoConfigured(),
-    connected: isConnected && mongoose.connection.readyState === 1,
+    connected: mongoose.connection.readyState === 1,
   };
 }
 

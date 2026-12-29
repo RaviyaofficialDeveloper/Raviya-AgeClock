@@ -15,6 +15,18 @@ const emailService = require('../services/emailService');
 
 const SALT_ROUNDS = 12;
 
+function getBaseUrl(req) {
+  if (env.appUrl && !/^http:\/\/localhost/i.test(env.appUrl)) {
+    return env.appUrl.replace(/\/+$/, '');
+  }
+  const proto = req.get('x-forwarded-proto') || req.protocol || 'http';
+  const host = req.get('x-forwarded-host') || req.get('host');
+  if (host) {
+    return `${proto.split(',')[0].trim()}://${host.split(',')[0].trim()}`;
+  }
+  return env.appUrl;
+}
+
 // POST /api/auth/register
 async function register(req, res, next) {
   try {
@@ -56,23 +68,32 @@ async function register(req, res, next) {
     const token = signAuthToken(user._id);
     setAuthCookie(res, token);
 
-    // Send bilingual welcome email asynchronously (no duplicate sends)
-    const verifyUrl = `${env.appUrl}/api/auth/verify-email?token=${verifyToken.raw}`;
+    // Await welcome email so Vercel serverless runtime does not terminate before SMTP finishes
+    const baseUrl = getBaseUrl(req);
+    const verifyUrl = `${baseUrl}/api/auth/verify-email?token=${verifyToken.raw}`;
+    let emailSent = false;
     if (!user.welcomeEmailSent) {
-      emailService
-        .sendWelcomeEmail({ to: user.email, name: user.name, verifyUrl })
-        .then(async (result) => {
-          if (result && result.sent) {
-            await User.updateOne({ _id: user._id }, { $set: { welcomeEmailSent: true } }).catch(() => {});
-          }
-        })
-        .catch(() => {});
+      try {
+        const result = await emailService.sendWelcomeEmail({
+          to: user.email,
+          name: user.name,
+          verifyUrl,
+          appUrl: baseUrl,
+        });
+        if (result && result.sent) {
+          emailSent = true;
+          await User.updateOne({ _id: user._id }, { $set: { welcomeEmailSent: true } }).catch(() => {});
+        }
+      } catch (emailErr) {
+        console.error('[Auth] Welcome email error:', emailErr.message);
+      }
     }
 
     return res.status(201).json({
       success: true,
       user: user.toSafeJSON(),
       emailConfigured: emailService.isConfigured(),
+      emailSent,
       message: 'Account created successfully! Welcome to Raviya AgeClock.',
     });
   } catch (err) {
@@ -170,10 +191,12 @@ async function forgotPassword(req, res, next) {
       user.resetPasswordExpires = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
       await user.save();
 
-      const resetUrl = `${env.appUrl}/login.html?resetToken=${token.raw}`;
-      emailService
-        .sendPasswordResetEmail({ to: user.email, name: user.name, resetUrl })
-        .catch(() => {});
+      const resetUrl = `${getBaseUrl(req)}/login.html?resetToken=${token.raw}`;
+      try {
+        await emailService.sendPasswordResetEmail({ to: user.email, name: user.name, resetUrl });
+      } catch (emailErr) {
+        console.error('[Auth] Password reset email error:', emailErr.message);
+      }
     }
 
     // Always return neutral success message to avoid account enumeration

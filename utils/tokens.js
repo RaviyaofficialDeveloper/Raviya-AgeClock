@@ -33,8 +33,8 @@ function parseDurationMs(expr) {
 function setAuthCookie(res, token) {
   res.cookie(COOKIE_NAME, token, {
     httpOnly: true,
-    secure: env.isProd,
-    sameSite: env.isProd ? 'lax' : 'lax',
+    secure: env.isHttps,
+    sameSite: 'lax',
     maxAge: parseDurationMs(env.jwtExpiresIn),
     path: '/',
   });
@@ -43,7 +43,7 @@ function setAuthCookie(res, token) {
 function clearAuthCookie(res) {
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
-    secure: env.isProd,
+    secure: env.isHttps,
     sameSite: 'lax',
     path: '/',
   });

@@ -1,26 +1,37 @@
 'use strict';
 
 const User = require('../models/User');
-const { getDBStatus } = require('../config/db');
+const { connectDB, getDBStatus } = require('../config/db');
 const { COOKIE_NAME, verifyAuthToken } = require('../utils/tokens');
 
-function requireDB(req, res, next) {
-  const status = getDBStatus();
-  if (!status.configured) {
-    return res.status(503).json({
-      success: false,
-      code: 'DB_NOT_CONFIGURED',
-      message: 'MongoDB is not configured yet. Please add MONGODB_URI to your .env file and restart the server.',
-    });
+async function requireDB(req, res, next) {
+  try {
+    const initial = getDBStatus();
+    if (!initial.configured) {
+      return res.status(503).json({
+        success: false,
+        code: 'DB_NOT_CONFIGURED',
+        message: 'MongoDB is not configured yet. Please set MONGODB_URI in your environment variables.',
+      });
+    }
+
+    if (!initial.connected) {
+      await connectDB();
+    }
+
+    const status = getDBStatus();
+    if (!status.connected) {
+      return res.status(503).json({
+        success: false,
+        code: 'DB_UNAVAILABLE',
+        message: 'Database connection is currently unavailable. Please check your MongoDB Atlas settings.',
+      });
+    }
+
+    return next();
+  } catch (err) {
+    return next(err);
   }
-  if (!status.connected) {
-    return res.status(503).json({
-      success: false,
-      code: 'DB_UNAVAILABLE',
-      message: 'Database connection is currently unavailable. Please check your MongoDB Atlas settings.',
-    });
-  }
-  next();
 }
 
 async function requireAuth(req, res, next) {
